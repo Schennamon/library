@@ -5,3 +5,12 @@
 #
 #   movies = Movie.create([{ name: 'Star Wars' }, { name: 'Lord of the Rings' }])
 #   Character.create(name: 'Luke', movie: movies.first)
+
+# Default root admin for local development
+Admin.find_or_create_by!(name: 'admin') do |a|
+  a.password = 'password'
+  a.password_confirmation = 'password'
+  a.root = true
+  a.rights_to_books = true
+  a.rights_to_categories = true
+end
